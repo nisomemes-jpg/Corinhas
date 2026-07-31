@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070b24" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Escala" />
+    <meta
+      name="description"
+      content="Monte, revise e compartilhe a escala mensal completa dos coroinhas, incluindo as segundas-feiras."
+    />
+    <title>Escala dos Coroinhas</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css?v=11" />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="site-header">
+      <div class="shell header-inner">
+        <div class="brand-block">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <div>
+            <p class="eyebrow">Painel dos coordenadores</p>
+            <h1>Escala dos Coroinhas</h1>
+          </div>
+        </div>
+        <div class="header-actions">
+          <span class="save-status" id="saveStatus" role="status">
+            <span class="status-dot" aria-hidden="true"></span>
+            Salvo neste aparelho
+          </span>
+          <button class="button button-quiet" id="backupBtn" type="button">Fazer backup</button>
+          <button class="button button-quiet" id="helpBtn" type="button">Ajuda</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="storageWarning" class="storage-warning" role="alert" hidden>
+      <div class="shell storage-warning-inner">
+        <strong>O navegador não está conseguindo salvar.</strong>
+        <span>Não feche esta página antes de exportar uma cópia de segurança.</span>
+        <button class="button button-quiet" id="storageBackupBtn" type="button">Salvar cópia agora</button>
+      </div>
+    </div>
+
+    <main id="conteudo" class="shell page-shell">
+      <section class="hero-card" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <p class="eyebrow gold">Central inteligente de escalas</p>
+          <h2 id="heroTitle">Sua equipe em sintonia, em cada celebração.</h2>
+          <p>
+            Organize o mês inteiro, respeite as disponibilidades e deixe a distribuição equilibrada para toda a equipe.
+          </p>
+          <div class="hero-system-status"><span aria-hidden="true"></span> Distribuição inteligente ativada</div>
+          <div class="hero-actions">
+            <a class="button button-hero" href="#equipe">Começar a organizar</a>
+            <a class="hero-help-link" href="#regras">Como funcionam as regras <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="hero-stats" aria-label="Resumo do período">
+          <div class="hero-stat">
+            <span id="heroMonth">Julho de 2026</span>
+            <small>Mês em operação</small>
+          </div>
+          <div class="hero-stat">
+            <strong id="heroDays">27</strong>
+            <small>celebrações programadas</small>
+          </div>
+          <div class="hero-stat">
+            <strong id="heroPeople">0</strong>
+            <small>pessoas conectadas</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="setup-dashboard" aria-labelledby="workflowTitle">
+        <div class="setup-dashboard-copy">
+          <span class="step-label">Central de comando</span>
+          <h2 id="workflowTitle">Prepare sua próxima escala</h2>
+          <p id="workflowMessage">Siga os passos abaixo para deixar tudo pronto.</p>
+        </div>
+        <div id="setupProgress" class="setup-progress" aria-live="polite"></div>
+        <button class="button button-primary setup-action" id="quickActionBtn" type="button">Começar pela equipe</button>
+      </section>
+
+      <nav class="steps-nav" aria-label="Etapas para montar a escala">
+        <a href="#periodo"><span>1</span> Mês</a>
+        <a href="#equipe"><span>2</span> Equipe</a>
+        <a href="#regras"><span>3</span> Disponibilidade</a>
+        <a href="#escala"><span>4</span> Escala</a>
+      </nav>
+
+      <section id="periodo" class="panel section-panel" aria-labelledby="periodTitle">
+        <div class="section-heading">
+          <div>
+            <span class="step-label">Etapa 1</span>
+            <h2 id="periodTitle">Prepare o mês</h2>
+            <p>Escolha o período e quantas pessoas devem servir em cada celebração.</p>
+          </div>
+          <span class="info-chip">Mês em operação</span>
+        </div>
+
+        <div class="form-grid period-grid">
+          <label class="field">
+            <span>Mês</span>
+            <select id="monthSelect"></select>
+          </label>
+          <label class="field">
+            <span>Ano</span>
+            <input id="yearInput" type="number" min="2020" max="2100" inputmode="numeric" />
+          </label>
+          <label class="field">
+            <span>Pessoas por celebração</span>
+            <input id="slotsInput" type="number" min="1" max="12" inputmode="numeric" />
+          </label>
+          <label class="field field-wide">
+            <span>Comunidade ou paróquia</span>
+            <input id="communityInput" type="text" maxlength="80" placeholder="Paróquia Nossa Senhora de Lourdes" />
+          </label>
+          <label class="field field-wide">
+            <span>WhatsApp do coordenador <em>para confirmações</em></span>
+            <input id="coordinatorPhoneInput" type="tel" inputmode="tel" maxlength="20" placeholder="Ex.: 55 81 99999-9999" />
+          </label>
+          <label class="field field-wide celebration-note-field">
+            <span>Horários ou observação da escala <em>opcional</em></span>
+            <input id="celebrationNoteInput" type="text" maxlength="90" placeholder="Ex.: Terça a sábado, 19h · Domingo, 8h e 19h" />
+          </label>
+        </div>
+        <div class="period-note" id="periodNote"></div>
+      </section>
+
+      <section id="equipe" class="panel section-panel" aria-labelledby="teamTitle">
+        <div class="section-heading">
+          <div>
+            <span class="step-label">Etapa 2</span>
+            <h2 id="teamTitle">Monte a equipe</h2>
+            <p>Cadastre cada pessoa uma vez e escolha a função correta.</p>
+          </div>
+          <span class="count-badge" id="peopleCountBadge">0 pessoas</span>
+        </div>
+
+        <form id="personForm" class="add-person-form">
+          <label class="field grow">
+            <span>Nome completo</span>
+            <input id="personNameInput" type="text" maxlength="60" autocomplete="off" placeholder="Ex.: Ykaro" required />
+          </label>
+          <label class="field role-field">
+            <span>Função</span>
+            <select id="personRoleInput">
+              <option value="coroinha">Coroinha</option>
+              <option value="master">Mestre de cerimônia</option>
+            </select>
+          </label>
+          <label class="field contact-field">
+            <span>WhatsApp <em>opcional</em></span>
+            <input id="personPhoneInput" type="tel" inputmode="tel" maxlength="20" placeholder="Ex.: 55 81 99999-9999" />
+          </label>
+          <label class="field recurrence-mode-field">
+            <span>Disponibilidade recorrente</span>
+            <select id="personRecurrenceMode">
+              <option value="all">Pode servir todos os dias</option>
+              <option value="except">Não pode servir nestes dias</option>
+              <option value="only">Só pode servir nestes dias</option>
+            </select>
+          </label>
+          <fieldset class="weekday-picker" id="personWeekdays">
+            <legend>Dias escolhidos</legend>
+            <label><input type="checkbox" value="0" /> Dom</label>
+            <label><input type="checkbox" value="1" /> Seg</label>
+            <label><input type="checkbox" value="2" /> Ter</label>
+            <label><input type="checkbox" value="3" /> Qua</label>
+            <label><input type="checkbox" value="4" /> Qui</label>
+            <label><input type="checkbox" value="5" /> Sex</label>
+            <label><input type="checkbox" value="6" /> Sáb</label>
+          </fieldset>
+          <div class="person-form-actions">
+            <button class="button button-primary add-button" type="submit">Adicionar pessoa</button>
+            <button class="button button-quiet" id="bulkAddBtn" type="button">Colar lista de nomes</button>
+          </div>
+        </form>
+
+        <div id="peopleEmpty" class="empty-state">
+          <span class="empty-icon" aria-hidden="true">+</span>
+          <strong>Comece cadastrando a equipe</strong>
+          <p>Adicione uma pessoa ou cole de uma vez a lista recebida pelo WhatsApp.</p>
+          <div class="empty-actions">
+            <button class="button button-primary" id="emptyAddPersonBtn" type="button">Adicionar primeira pessoa</button>
+            <button class="button button-quiet" id="emptyBulkAddBtn" type="button">Colar uma lista</button>
+          </div>
+        </div>
+        <div id="peopleList" class="people-list"></div>
+      </section>
+
+      <section id="regras" class="panel section-panel" aria-labelledby="rulesTitle">
+        <div class="section-heading">
+          <div>
+            <span class="step-label">Etapa 3</span>
+            <h2 id="rulesTitle">Informe as regras do mês</h2>
+            <p>Fixe quem precisa servir e marque quem não estará disponível.</p>
+          </div>
+          <span class="count-badge" id="rulesCountBadge">Nenhuma regra</span>
+        </div>
+
+        <div class="rules-grid">
+          <article class="rule-card rule-fixed">
+            <div class="rule-card-heading">
+              <span class="rule-symbol" aria-hidden="true">✓</span>
+              <div>
+                <h3>Obrigatório neste dia</h3>
+                <p>Essa pessoa será mantida ao gerar novamente.</p>
+              </div>
+            </div>
+            <form id="fixedForm" class="rule-form">
+              <label class="field">
+                <span>Data</span>
+                <input id="fixedDateInput" type="date" required />
+              </label>
+              <label class="field">
+                <span>Pessoa</span>
+                <select id="fixedPersonInput" required></select>
+              </label>
+              <button class="button button-secondary" type="submit">Adicionar obrigação</button>
+            </form>
+            <div id="fixedList" class="rule-list"></div>
+          </article>
+
+          <article class="rule-card rule-unavailable">
+            <div class="rule-card-heading">
+              <span class="rule-symbol" aria-hidden="true">×</span>
+              <div>
+                <h3>Não pode servir</h3>
+                <p>A pessoa ficará fora da escala nessa data.</p>
+              </div>
+            </div>
+            <form id="unavailableForm" class="rule-form">
+              <label class="field">
+                <span>Data</span>
+                <input id="unavailableDateInput" type="date" required />
+              </label>
+              <label class="field">
+                <span>Pessoa</span>
+                <select id="unavailablePersonInput" required></select>
+              </label>
+              <button class="button button-secondary" type="submit">Marcar ausência</button>
+            </form>
+            <div id="unavailableList" class="rule-list"></div>
+          </article>
+
+          <article class="rule-card rule-excluded">
+            <div class="rule-card-heading">
+              <span class="rule-symbol" aria-hidden="true">−</span>
+              <div>
+                <h3>Não haverá celebração</h3>
+                <p>Retire uma data específica da escala, sem apagar as outras regras.</p>
+              </div>
+            </div>
+            <form id="excludedForm" class="rule-form">
+              <label class="field">
+                <span>Data</span>
+                <input id="excludedDateInput" type="date" required />
+              </label>
+              <label class="field">
+                <span>Motivo <em>opcional</em></span>
+                <input id="excludedReasonInput" type="text" maxlength="50" placeholder="Ex.: Feriado" />
+              </label>
+              <button class="button button-secondary" type="submit">Excluir da escala</button>
+            </form>
+            <div id="excludedList" class="rule-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="escala" class="panel section-panel schedule-section" aria-labelledby="scheduleTitle">
+        <div class="section-heading schedule-heading">
+          <div>
+            <span class="step-label">Etapa 4</span>
+            <h2 id="scheduleTitle">Revise e compartilhe</h2>
+            <p>Confira a distribuição, faça ajustes e gere a arte final.</p>
+          </div>
+          <div class="schedule-actions">
+            <button class="button button-primary" id="generateBtn" type="button">Gerar escala do mês</button>
+            <button class="button button-secondary" id="remindersBtn" type="button" disabled>Lembretes WhatsApp</button>
+            <button class="button button-secondary" id="imageBtn" type="button" disabled>Compartilhar escala</button>
+            <button class="button button-secondary" id="printBtn" type="button" disabled>Imprimir lista</button>
+            <button class="button button-quiet" id="clearMonthBtn" type="button" disabled>Limpar este mês</button>
+          </div>
+        </div>
+
+        <div id="scheduleEmpty" class="empty-state large-empty">
+          <span class="empty-icon calendar-icon" aria-hidden="true">31</span>
+          <strong>Sua escala aparecerá aqui</strong>
+          <p>Cadastre pelo menos uma pessoa e clique em “Gerar escala do mês”.</p>
+        </div>
+
+        <div id="scheduleContent" hidden>
+          <div id="readinessCard" class="readiness-card" role="status">
+            <span class="readiness-icon" id="readinessIcon" aria-hidden="true">✓</span>
+            <div>
+              <strong id="readinessTitle">Pronta para compartilhar</strong>
+              <p id="readinessMessage">Todos os dias estão preenchidos e sem conflitos.</p>
+            </div>
+          </div>
+          <p id="scheduleMeta" class="schedule-meta" hidden></p>
+          <div id="scheduleHighlights" class="schedule-highlights" aria-label="Resumo da escala"></div>
+          <div id="alertsBox" class="alerts-box" tabindex="-1" hidden></div>
+          <div class="schedule-filters" aria-label="Filtrar dias da escala">
+            <span>Mostrar:</span>
+            <button class="filter-button active" type="button" data-filter="all">Todos</button>
+            <button class="filter-button" type="button" data-filter="warnings">Com avisos</button>
+            <button class="filter-button" type="button" data-filter="vacancies">Com vagas</button>
+            <button class="filter-button" type="button" data-filter="mondays">Segundas</button>
+            <button class="filter-button" type="button" data-filter="sundays">Domingos</button>
+          </div>
+          <section class="calendar-panel" aria-labelledby="calendarTitle">
+            <div class="calendar-heading">
+              <div>
+                <span class="step-label">Visão mensal</span>
+                <h3 id="calendarTitle">Calendário da escala</h3>
+              </div>
+              <p>Use os cards abaixo para arrastar coroinhas entre dias.</p>
+            </div>
+            <div class="calendar-weekdays" aria-hidden="true">
+              <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+            </div>
+            <div id="calendarGrid" class="calendar-grid" aria-label="Calendário mensal da escala"></div>
+          </section>
+          <div class="schedule-layout">
+            <div>
+              <div class="schedule-legend" aria-label="Legenda da escala">
+                <span><i class="legend-dot generated"></i> Automático</span>
+                <span><i class="legend-dot fixed"></i> Obrigatório</span>
+                <span><i class="legend-dot manual"></i> Ajuste manual</span>
+              </div>
+              <div id="scheduleGrid" class="schedule-grid"></div>
+            </div>
+
+            <aside class="distribution-card" aria-labelledby="distributionTitle">
+              <div class="distribution-heading">
+                <div>
+                  <span class="step-label">Equilíbrio</span>
+                  <h3 id="distributionTitle">Serviços por pessoa</h3>
+                </div>
+                <span id="balanceBadge" class="balance-badge">Equilibrada</span>
+              </div>
+              <div id="distributionList" class="distribution-list"></div>
+              <p class="distribution-note" id="distributionNote"></p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section id="historico" class="panel section-panel history-section" aria-labelledby="historyTitle">
+        <div class="section-heading">
+          <div>
+            <span class="step-label">Acompanhamento</span>
+            <h2 id="historyTitle">Histórico e relatório</h2>
+            <p>Acompanhe os meses gerados e a participação acumulada de cada pessoa.</p>
+          </div>
+          <span id="historyMonthsBadge" class="count-badge">Nenhum mês gerado</span>
+        </div>
+        <div id="historySummary" class="history-summary"></div>
+        <div id="historyReport" class="history-report"></div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+
+      <section id="aparencia" class="panel section-panel appearance-section" aria-labelledby="appearanceTitle">
+        <div class="section-heading">
+          <div>
+            <span class="step-label">Preferências</span>
+            <h2 id="appearanceTitle">Aparência da paróquia</h2>
+            <p>Escolha a intensidade visual e a cor que melhor combina com sua comunidade.</p>
+          </div>
+        </div>
+        <div class="appearance-controls">
+          <label class="field">
+            <span>Modo de tela</span>
+            <select id="themeModeInput">
+              <option value="system">Seguir aparelho</option>
+              <option value="light">Modo claro</option>
+              <option value="dark">Modo escuro</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Cor da paróquia</span>
+            <select id="paletteInput">
+              <option value="aurora">Azul aurora</option>
+              <option value="violet">Violeta litúrgico</option>
+              <option value="emerald">Verde esperança</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel data-panel" aria-labelledby="dataTitle">
+        <div>
+          <span class="step-label">Segurança dos dados</span>
+          <h2 id="dataTitle">Faça uma cópia antes de trocar de aparelho</h2>
+          <p>Envie uma cópia para Google Drive, iCloud ou OneDrive para recuperar os dados em outro aparelho.</p>
+          <p class="backup-status" id="backupStatus">Última cópia de segurança: nunca.</p>
+        </div>
+        <div class="data-actions">
+          <button class="button button-secondary" id="exportBtn" type="button">Exportar backup</button>
+          <button class="button button-secondary" id="cloudBackupBtn" type="button">Enviar para nuvem</button>
+          <button class="button button-secondary" id="installBtn" type="button">Instalar no celular</button>
+          <label class="button button-quiet file-button">
+            Importar backup
+            <input id="importInput" type="file" accept="application/json,.json" />
+          </label>
+          <button class="button button-danger" id="clearAllBtn" type="button">Apagar todos os dados</button>
+        </div>
+      </section>
+    </main>
+
+    <div class="mobile-action-bar" id="mobileActionBar">
+      <div class="mobile-action-status">
+        <span id="mobileSaveStatus"><i aria-hidden="true"></i> Salvo agora</span>
+        <small id="mobileNextStep">Próximo: cadastre a equipe</small>
+      </div>
+      <button class="button button-primary" id="mobilePrimaryBtn" type="button">Adicionar equipe</button>
+    </div>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <p><strong>Escala dos Coroinhas</strong> · organização feita pelos coordenadores.</p>
+        <p>Funciona sem login, inclusive instalado na tela inicial.</p>
+      </div>
+    </footer>
+
+    <dialog id="personDialog" class="modal compact-modal" aria-labelledby="personDialogTitle">
+      <form method="dialog" class="modal-card" id="editPersonForm">
+        <div class="modal-heading">
+          <div>
+            <span class="step-label">Editar cadastro</span>
+            <h2 id="personDialogTitle">Pessoa da equipe</h2>
+          </div>
+          <button class="icon-button" type="button" data-close-person-dialog aria-label="Fechar">×</button>
+        </div>
+        <input id="editPersonId" type="hidden" />
+        <label class="field">
+          <span>Nome completo</span>
+          <input id="editPersonName" type="text" maxlength="60" required />
+        </label>
+        <label class="field">
+          <span>Função</span>
+          <select id="editPersonRole">
+            <option value="coroinha">Coroinha</option>
+            <option value="master">Mestre de cerimônia</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>WhatsApp <em>opcional</em></span>
+          <input id="editPersonPhone" type="tel" inputmode="tel" maxlength="20" placeholder="Ex.: 55 81 99999-9999" />
+        </label>
+        <label class="field">
+          <span>Disponibilidade recorrente</span>
+          <select id="editPersonRecurrenceMode">
+            <option value="all">Pode servir todos os dias</option>
+            <option value="except">Não pode servir nestes dias</option>
+            <option value="only">Só pode servir nestes dias</option>
+          </select>
+        </label>
+        <fieldset class="weekday-picker" id="editPersonWeekdays">
+          <legend>Dias escolhidos</legend>
+          <label><input type="checkbox" value="0" /> Dom</label>
+          <label><input type="checkbox" value="1" /> Seg</label>
+          <label><input type="checkbox" value="2" /> Ter</label>
+          <label><input type="checkbox" value="3" /> Qua</label>
+          <label><input type="checkbox" value="4" /> Qui</label>
+          <label><input type="checkbox" value="5" /> Sex</label>
+          <label><input type="checkbox" value="6" /> Sáb</label>
+        </fieldset>
+        <div class="modal-actions">
+          <button class="button button-quiet" type="button" data-close-person-dialog>Cancelar</button>
+          <button class="button button-primary" id="savePersonBtn" type="submit">Salvar alterações</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="bulkPersonDialog" class="modal compact-modal" aria-labelledby="bulkPersonDialogTitle">
+      <form class="modal-card" id="bulkPersonForm">
+        <div class="modal-heading">
+          <div>
+            <span class="step-label">Cadastro rápido</span>
+            <h2 id="bulkPersonDialogTitle">Cole a lista de nomes</h2>
+          </div>
+          <button class="icon-button" type="button" data-close-bulk-dialog aria-label="Fechar">×</button>
+        </div>
+        <p class="modal-intro">Cole um nome por linha. Nomes repetidos serão ignorados.</p>
+        <label class="field">
+          <span>Nomes da equipe</span>
+          <textarea id="bulkNamesInput" rows="9" placeholder="Ana&#10;João&#10;Maria&#10;Ykaro" required></textarea>
+        </label>
+        <label class="field">
+          <span>Função inicial</span>
+          <select id="bulkRoleInput">
+            <option value="coroinha">Coroinha</option>
+            <option value="master">Mestre de cerimônia</option>
+          </select>
+        </label>
+        <p class="bulk-preview" id="bulkPreview">Nenhum nome identificado.</p>
+        <div class="modal-actions">
+          <button class="button button-quiet" type="button" data-close-bulk-dialog>Cancelar</button>
+          <button class="button button-primary" type="submit">Adicionar lista</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="helpDialog" class="modal help-modal" aria-labelledby="helpDialogTitle">
+      <div class="modal-card help-modal-card">
+        <div class="modal-heading">
+          <div>
+            <span class="step-label">Ajuda rápida</span>
+            <h2 id="helpDialogTitle">Como usar a escala</h2>
+          </div>
+          <button class="icon-button" id="closeHelpDialog" type="button" aria-label="Fechar">×</button>
+        </div>
+        <div class="help-steps">
+          <div><span>1</span><strong>Escolha o mês</strong><p>Informe a comunidade e quantas pessoas servem por dia.</p></div>
+          <div><span>2</span><strong>Cadastre a equipe</strong><p>Você pode adicionar um nome ou colar uma lista inteira.</p></div>
+          <div><span>3</span><strong>Marque a disponibilidade</strong><p>Informe quem precisa servir e quem não poderá participar.</p></div>
+          <div><span>4</span><strong>Revise e compartilhe</strong><p>Corrija os avisos e envie a imagem pelo WhatsApp.</p></div>
+        </div>
+        <div class="help-faq">
+          <details><summary>Onde os dados ficam salvos?</summary><p>Neste aparelho e neste navegador. Faça uma cópia de segurança antes de trocar de celular.</p></details>
+          <details><summary>Como instalar no celular?</summary><p>Use “Instalar no celular”. Se o navegador não oferecer instalação automática, abra o menu e escolha “Adicionar à tela inicial”.</p></details>
+          <details><summary>Como funciona o equilíbrio?</summary><p>O sistema distribui os serviços considerando a carga de cada pessoa, intervalos e obrigações futuras.</p></details>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="imageDialog" class="modal image-modal" aria-labelledby="imageDialogTitle">
+      <div class="modal-card image-modal-card">
+        <div class="modal-heading">
+          <div>
+            <span class="step-label">Arte pronta</span>
+            <h2 id="imageDialogTitle">Imagem da escala</h2>
+          </div>
+          <button class="icon-button" id="closeImageDialog" type="button" aria-label="Fechar">×</button>
+        </div>
+        <div class="image-options">
+          <label class="field inline-field">
+            <span>Formato</span>
+            <select id="imageFormatSelect">
+              <option value="full">Uma imagem completa</option>
+              <option value="split">Duas partes mais legíveis</option>
+            </select>
+          </label>
+          <p id="imageHelp">Ideal para baixar e enviar no WhatsApp.</p>
+        </div>
+        <div id="imagePreview" class="image-preview" aria-live="polite"></div>
+        <div class="modal-actions image-actions">
+          <button class="button button-quiet" id="downloadImageBtn" type="button">Baixar todas</button>
+          <button class="button button-primary" id="shareImageBtn" type="button">Compartilhar no WhatsApp</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="reminderDialog" class="modal help-modal" aria-labelledby="reminderDialogTitle">
+      <div class="modal-card help-modal-card">
+        <div class="modal-heading">
+          <div>
+            <span class="step-label">Envio assistido</span>
+            <h2 id="reminderDialogTitle">Lembretes pelo WhatsApp</h2>
+          </div>
+          <button class="icon-button" id="closeReminderDialog" type="button" aria-label="Fechar">×</button>
+        </div>
+        <p id="reminderHelp" class="modal-intro"></p>
+        <div id="reminderList" class="reminder-list"></div>
+      </div>
+    </dialog>
+
+    <dialog id="confirmDialog" class="modal compact-modal" aria-labelledby="confirmTitle">
+      <form method="dialog" class="modal-card">
+        <div class="confirm-symbol" aria-hidden="true">!</div>
+        <h2 id="confirmTitle">Confirmar ação</h2>
+        <p id="confirmMessage"></p>
+        <div class="modal-actions">
+          <button class="button button-quiet" id="confirmCancelBtn" value="cancel">Cancelar</button>
+          <button class="button button-danger" id="confirmAcceptBtn" value="confirm">Confirmar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toastRegion" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div id="alertRegion" class="sr-only" role="alert" aria-live="assertive" aria-atomic="true"></div>
+
+    <script src="scheduler.js?v=11"></script>
+    <script src="app.js?v=11"></script>
+  </body>
+</html>

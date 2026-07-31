@@ -1,0 +1,43 @@
+ESCALA DOS COROINHAS — VERSÃO APRIMORADA
+
+COMO USAR
+1. Abra o site em um navegador moderno.
+2. Cadastre a equipe e escolha a função de cada pessoa.
+3. Configure o mês completo (incluindo as segundas-feiras), as obrigações e as ausências.
+4. Gere a escala, confira os avisos e compartilhe a imagem.
+
+RECURSOS NOVOS
+- Arraste uma pessoa de um card para outro dia que tenha vaga.
+- No cadastro, informe os dias em que cada pessoa pode ou não pode servir.
+- Cadastre o WhatsApp com DDI e DDD para abrir lembretes prontos para envio.
+- Cadastre também o WhatsApp do coordenador. Cada lembrete receberá um link para o coroinha confirmar a presença; ao receber a resposta, marque “Confirmado” no site.
+- Use o calendário mensal, o histórico e o relatório de serviços para acompanhar a equipe.
+- Em “Aparência da paróquia”, escolha modo claro/escuro e a cor do painel.
+- Use “Enviar para nuvem” para guardar o backup no Google Drive, iCloud ou OneDrive e importá-lo em outro aparelho.
+
+COMO INSTALAR NO CELULAR
+Android (Chrome): abra o site, toque no menu ⋮ e escolha “Instalar app” ou
+“Adicionar à tela inicial”.
+
+iPhone/iPad (Safari): abra o site, toque em Compartilhar e escolha
+“Adicionar à Tela de Início”.
+
+Depois da primeira abertura pela internet, o aplicativo também consegue abrir
+sem conexão. Para instalar e receber atualizações, o site precisa estar
+publicado com HTTPS; abrir apenas o arquivo index.html não ativa a instalação.
+
+ONDE OS DADOS FICAM
+O site não possui login nem banco de dados. Os dados ficam salvos somente no
+navegador e no aparelho em que o site foi usado. Instalar o aplicativo não
+sincroniza os dados entre celulares.
+
+BACKUP IMPORTANTE
+Use “Exportar backup” ou “Enviar para nuvem” com frequência e antes de trocar
+de aparelho, limpar os dados do navegador ou desinstalar o aplicativo. Guarde
+o arquivo em um local seguro. Depois, use “Importar backup” para recuperar
+equipe, regras, preferências e escalas.
+
+PUBLICAÇÃO
+Esta pasta pode ser publicada em qualquer hospedagem de site estático com
+HTTPS. Envie todos os arquivos juntos, incluindo manifest.webmanifest,
+service-worker.js e icon.svg, e mantenha-os na mesma pasta do index.html.

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">Escala dos Coroinhas</title>
+  <defs>
+    <linearGradient id="background" x1="52" y1="38" x2="466" y2="480" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#101b4f"/>
+      <stop offset="0.52" stop-color="#132d69"/>
+      <stop offset="1" stop-color="#241051"/>
+    </linearGradient>
+    <linearGradient id="cross" x1="178" y1="109" x2="342" y2="409" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fde68a"/>
+      <stop offset="1" stop-color="#c084fc"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#background)"/>
+  <rect x="32" y="32" width="448" height="448" rx="88" fill="none" stroke="#8be9fd" stroke-opacity=".22" stroke-width="2"/>
+  <circle cx="256" cy="256" r="160" fill="none" stroke="#8be9fd" stroke-opacity=".22" stroke-width="3"/>
+  <circle cx="256" cy="256" r="119" fill="#0a143d" fill-opacity=".52" stroke="#8be9fd" stroke-opacity=".28" stroke-width="2"/>
+  <path d="M256 116v216M188 182h136" fill="none" stroke="url(#cross)" stroke-linecap="round" stroke-width="34" filter="url(#glow)"/>
+  <path d="M143 350c33-36 70-54 113-54s80 18 113 54M146 211l42 26M366 211l-42 26" fill="none" stroke="#8be9fd" stroke-linecap="round" stroke-width="16"/>
+  <circle cx="146" cy="211" r="10" fill="#8be9fd"/><circle cx="366" cy="211" r="10" fill="#8be9fd"/>
+  <circle cx="143" cy="350" r="12" fill="#c084fc"/><circle cx="369" cy="350" r="12" fill="#c084fc"/>
+</svg>
